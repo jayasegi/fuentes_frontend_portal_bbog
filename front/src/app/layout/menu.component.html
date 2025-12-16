@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+	<span>Portal</span>
+	<span class="spacer"></span>
+	
+	<button mat-button routerLink="/home" *ngIf="isLogged()">Home</button>
+	<!-- <button mat-button *ngIf="hasRole('ROLE_USER')">Usuario</button> -->
+	<button mat-button (click)="cursosPorModulo()" *ngIf="hasRole('ROLE_USER') && isButtonVisible">Cursos por módulo</button>
+	<!-- JFP 1 <button mat-button (click)="cursosPorModulo()" *ngIf="hasRole('ROLE_USER')" [hidden]="login.isLoggedIn$">Cursos por módulo</button>  && isLogged() -->
+	
+	<button mat-button *ngIf="hasRole('ROLE_ADMIN')">Admin</button>
+
+	<button mat-button (click)="logout()" *ngIf="isLogged()">Salir</button>
+</mat-toolbar>

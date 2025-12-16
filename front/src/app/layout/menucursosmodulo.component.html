@@ -1,0 +1,11 @@
+<mat-toolbar color="primary">
+	<span>Menu cursos</span>
+	<span class="spacer"></span>
+	
+	<button mat-button routerLink="/home" *ngIf="isLogged()">Cursos</button>
+	<!-- <button mat-button *ngIf="hasRole('ROLE_USER')">Usuario</button> -->
+	<button mat-button (click)="cursosPorModulo()" *ngIf="hasRole('ROLE_USER')" [hidden]="!isButtonVisible">Información por módulo</button>
+	<button mat-button *ngIf="hasRole('ROLE_ADMIN')">Admin</button>
+
+	<button mat-button (click)="logout()" *ngIf="isLogged()">Salir</button>
+</mat-toolbar>

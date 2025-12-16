@@ -1,0 +1,30 @@
+<div class="container">
+<h1>Progreso de Cursos</h1>
+	<table *ngIf="dataResponse.length > 0; else noData">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Usuario</th>
+			<th>Curso</th>
+			<th>Estado</th>
+			<th>Fecha Finalización</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr *ngFor="let uc of dataResponse">
+			<td>{{ uc.idCursoUsuario }}</td>
+			<td>{{ uc.idCurso }}</td>
+			<td>{{ uc.nombreCurso }}</td>
+			<td>
+			<span [class.completed]="uc.estado">
+				{{ uc.estado }}
+			</span>
+			</td>
+			<td>{{ uc.fechaEstado }}</td>
+		</tr>
+	</tbody>
+	</table>
+	<ng-template #noData>
+		<p>No hay cursos registrados.</p>
+	</ng-template>
+</div>
